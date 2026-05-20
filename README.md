@@ -1,6 +1,8 @@
 # Kirosan - Product Landing Page with AI Customer Service
 
-A responsive retail landing page showcasing Kirosan's innovative tech widgets with an integrated AI-powered customer service chatbot. Features a modern AWS-inspired design with internationalization support (English and Spanish).
+A responsive retail landing page showcasing Kirosan's innovative tech widgets with an integrated AI-powered customer service chatbot and a Temporal-powered order fulfillment demo. Features a modern AWS-inspired design with internationalization support (English and Spanish).
+
+> **Running the full application requires three processes:** the FastAPI app, the Temporal dev server, and the Temporal worker. See [Running the Application](#running-the-application) below.
 
 ## Overview
 
@@ -13,6 +15,12 @@ The Kirosan landing page is a clean, mobile-first web application built with Fas
   - Natural language product search and comparison
   - Bilingual support (English/Spanish) with automatic language detection
   - Context-aware conversations with session management
+- **Temporal Order Fulfillment Demo** (`/cart`): Durable workflow demo showcasing Temporal's core capabilities
+  - Automatic activity retries with configurable `RetryPolicy`
+  - Saga-pattern compensation (rollback on failure)
+  - Durable timers (`workflow.sleep`) that survive worker restarts
+  - Three selectable scenarios: happy path, shipping failure, and card declined
+  - Live status polling via workflow queries in the Temporal Web UI
 - **Responsive Design**: Mobile-first layout that works on all devices
 - **AWS-Inspired UI**: Dark navigation with purple-to-blue gradient accents
 - **Internationalization**: Full support for English and Spanish languages
@@ -23,6 +31,7 @@ The Kirosan landing page is a clean, mobile-first web application built with Fas
 
 - **Backend**: Python 3.11+ with FastAPI and Uvicorn
 - **AI Agent**: Strands SDK with AWS Bedrock (Claude Sonnet 4)
+- **Workflow Engine**: Temporal (`temporalio` SDK) for durable order fulfillment
 - **Frontend**: HTML/CSS/JavaScript (vanilla, no framework)
 - **Styling**: Custom CSS with AWS-inspired design system
 - **Testing**: pytest with Hypothesis for property-based testing
@@ -85,9 +94,15 @@ kirosan-demo/
 ## Prerequisites
 
 - Python 3.11+
-- pip (Python package manager)
+- **Temporal CLI** — required for the order fulfillment demo. Install via Homebrew:
+  ```bash
+  brew install temporal
+  ```
+  Or see [docs.temporal.io/cli](https://docs.temporal.io/cli#install) for other platforms.
 - AWS Account with Bedrock access (for AI chatbot functionality)
 - AWS credentials configured (via environment variables or AWS CLI)
+
+> **macOS note:** Port 5000 is reserved by AirPlay. Use `PORT=8080` when starting the app (see below).
 
 ## Installation
 
@@ -117,18 +132,30 @@ pip install -r requirements.txt
 
 ## Running the Application
 
-```bash
-# Activate virtual environment
-source .venv/bin/activate
+The application requires three processes. Run each in a separate terminal in this order:
 
-# Run FastAPI development server
-python3 run.py
+**Terminal 1 — Temporal dev server:**
+```bash
+temporal server start-dev
+```
+Starts the Temporal service at `localhost:7233` and the Web UI at `http://localhost:8233`.
+
+**Terminal 2 — Temporal worker:**
+```bash
+source .venv/bin/activate
+python -m fulfillment.worker
+```
+Registers `OrderFulfillmentWorkflow` and its activities, then listens on the `order-fulfillment` task queue.
+
+**Terminal 3 — FastAPI app:**
+```bash
+source .venv/bin/activate
+PORT=8080 python run.py
 ```
 
-Visit `http://localhost:5000` in your browser.
-
-The application will start with:
+Visit `http://localhost:8080` in your browser. The application exposes:
 - Main landing page at `/`
+- Order fulfillment demo at `/cart`
 - Chat API endpoints at `/api/chat/*`
 - Health check at `/health`
 - API documentation at `/docs` (FastAPI auto-generated)
@@ -308,40 +335,9 @@ Built with FastAPI, AWS Bedrock, and Strands SDK. Inspired by AWS design pattern
 
 ## Temporal Order Fulfillment Demo
 
-The `/cart` page is a self-contained demo of a Temporal Durable Workflow exercising three core capabilities: automatic activity retries with `RetryPolicy`, long-lived processes via durable timers (`workflow.sleep`), and saga-pattern compensation. Workflow code lives in `temporal/workflows.py`, activities in `temporal/activities.py`, and in-process mock services in `temporal/mock_services.py`.
+The `/cart` page demonstrates a Temporal Durable Workflow with three core capabilities: automatic activity retries with `RetryPolicy`, long-lived processes via durable timers (`workflow.sleep`), and saga-pattern compensation. Workflow code lives in `fulfillment/workflows.py`, activities in `fulfillment/activities.py`, and in-process mock services in `fulfillment/mock_services.py`.
 
-### Prerequisites
-
-Install the Temporal CLI from <https://docs.temporal.io/cli#install>, then make sure the project's Python dependencies are up to date so `temporalio` is available:
-
-```bash
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### Startup commands
-
-Run each command in its own terminal, in this order:
-
-1. **Start the Temporal dev server** (in terminal 1):
-   ```bash
-   temporal server start-dev
-   ```
-   This starts the Temporal frontend service at `localhost:7233` and the Temporal Web UI at `http://localhost:8233`.
-
-2. **Start the Temporal worker** (in terminal 2):
-   ```bash
-   source .venv/bin/activate
-   python -m fulfillment.worker
-   ```
-   The worker registers `OrderFulfillmentWorkflow` and the five activities, then listens on the `order-fulfillment` task queue.
-
-3. **Start the FastAPI app** (in terminal 3):
-   ```bash
-   source .venv/bin/activate
-   python run.py
-   ```
-   Visit `http://localhost:5000/cart` to load the demo page.
+Start all three processes as described in [Running the Application](#running-the-application), then open `http://localhost:8080/cart`.
 
 ### Demo walkthrough
 
