@@ -1,0 +1,110 @@
+{
+  "quantum_core": {
+    "id": "quantum_core",
+    "name": "Procesador QuantumCore",
+    "description": "Widget de computación cuántica avanzada para tareas de alto rendimiento",
+    "price": "$299.99",
+    "specs": "Procesamiento de 8 qubits, frecuencia base de 2.4 GHz",
+    "availability": "En Stock",
+    "category": "procesadores"
+  },
+  "neural_sync": {
+    "id": "neural_sync",
+    "name": "Hub NeuralSync",
+    "description": "Widget de sincronización con IA para integración perfecta de dispositivos",
+    "price": "$199.99",
+    "specs": "16 conexiones de dispositivos, optimización basada en ML",
+    "availability": "En Stock",
+    "category": "conectividad"
+  },
+  "photon_beam": {
+    "id": "photon_beam",
+    "name": "Transmisor PhotonBeam",
+    "description": "Widget de transmisión de datos ópticos de alta velocidad",
+    "price": "$249.99",
+    "specs": "Tasa de transferencia de 10 Gbps, alcance de 100m",
+    "availability": "En Stock",
+    "category": "networking"
+  },
+  "data_vault": {
+    "id": "data_vault",
+    "name": "Encriptador DataVault",
+    "description": "Widget de encriptación de grado militar para seguridad de datos",
+    "price": "$179.99",
+    "specs": "Encriptación AES-256, aceleración por hardware",
+    "availability": "En Stock",
+    "category": "seguridad"
+  },
+  "cloud_bridge": {
+    "id": "cloud_bridge",
+    "name": "Gateway CloudBridge",
+    "description": "Widget de conectividad en la nube sin interrupciones para infraestructura híbrida",
+    "price": "$329.99",
+    "specs": "Soporte multi-nube, SLA de 99.99% de tiempo de actividad",
+    "availability": "En Stock",
+    "category": "redes"
+  },
+  "smart_grid": {
+    "id": "smart_grid",
+    "name": "Optimizador SmartGrid",
+    "description": "Widget de gestión de energía con optimización impulsada por IA",
+    "price": "$399.99",
+    "specs": "Monitoreo en tiempo real, 30% de ahorro de energía",
+    "availability": "En Stock",
+    "category": "energía"
+  },
+  "bio_metric": {
+    "id": "bio_metric",
+    "name": "Escáner BioMetric",
+    "description": "Widget de autenticación biométrica multifactor",
+    "price": "$159.99",
+    "specs": "Reconocimiento de huella dactilar, facial e iris",
+    "availability": "En Stock",
+    "category": "seguridad"
+  },
+  "holo_display": {
+    "id": "holo_display",
+    "name": "Proyector HoloDisplay",
+    "description": "Widget de proyección holográfica 3D para visualización inmersiva",
+    "price": "$599.99",
+    "specs": "Resolución 4K, ángulo de visión de 180°",
+    "availability": "Stock Limitado",
+    "category": "pantalla"
+  },
+  "energy_cell": {
+    "id": "energy_cell",
+    "name": "PowerPack EnergyCell",
+    "description": "Widget de energía portátil de alta capacidad con carga rápida",
+    "price": "$129.99",
+    "specs": "50,000 mAh, USB-C PD 100W",
+    "availability": "En Stock",
+    "category": "energía"
+  },
+  "cyber_shield": {
+    "id": "cyber_shield",
+    "name": "Firewall CyberShield",
+    "description": "Widget de seguridad de red de próxima generación con detección de amenazas por IA",
+    "price": "$449.99",
+    "specs": "Rendimiento de 10 Gbps, análisis de amenazas basado en ML",
+    "availability": "En Stock",
+    "category": "seguridad"
+  },
+  "hyper_flux": {
+    "id": "hyper_flux",
+    "name": "Capacitor HyperFlux",
+    "description": "Widget de almacenamiento de energía temporal con tecnología de compresión de flujo",
+    "price": "$349.99",
+    "specs": "Capacidad de salida de 1.21 gigavatios, estabilización temporal",
+    "availability": "En Stock",
+    "category": "energía"
+  },
+  "nano_forge": {
+    "id": "nano_forge",
+    "name": "Fabricador NanoForge",
+    "description": "Widget de impresión 3D a nivel molecular para manufactura de precisión",
+    "price": "$899.99",
+    "specs": "Resolución de 1nm, soporte multi-material",
+    "availability": "Pre-pedido",
+    "category": "manufactura"
+  }
+}

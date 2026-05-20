@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirosan - Innovative Widget Solutions</title>
+    <meta name="description" content="Kirosan - Leading provider of innovative tech widgets and solutions">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <img src="/static/images/logo.png" alt="Kirosan Logo" class="brand-logo">
+                <h1 class="logo">Kirosan</h1>
+            </div>
+            <nav class="navbar-menu">
+                <ul>
+                    <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="#products" data-i18n="nav_products">Products</a></li>
+                    <li><a href="#about" data-i18n="nav_about">About</a></li>
+                    <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+                    <li><a href="/cart">Cart</a></li>
+                </ul>
+            </nav>
+            <div class="navbar-search">
+                <span class="material-icons search-icon">search</span>
+                <input type="text" class="search-input" placeholder="Search products...">
+            </div>
+            <div class="navbar-right">
+                <div class="language-selector">
+                    <select id="languageSelect" class="language-dropdown">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                    </select>
+                </div>
+                <a href="/cart" class="nav-icon-btn" aria-label="Shopping cart">
+                    <span class="material-icons">shopping_cart</span>
+                    <span class="cart-badge">3</span>
+                </a>
+                <button class="nav-icon-btn avatar-btn" aria-label="User profile">
+                    <img src="/static/images/AWS_KIRO_Ghost_Main.svg" alt="User avatar" class="user-avatar-img">
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title" data-i18n="hero_title">Innovative Widget Solutions for Tomorrow</h2>
+                    <p class="hero-tagline" data-i18n="hero_tagline">Empowering businesses with cutting-edge technology widgets that transform the way you work</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" data-i18n="hero_btn_explore">Explore Products</button>
+                        <button class="btn btn-secondary" data-i18n="hero_btn_learn">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="products" id="products">
+            <div class="container">
+                <h2 class="section-title" data-i18n="products_title">Featured Products</h2>
+                <p class="section-subtitle" data-i18n="products_subtitle">Discover our most popular tech widgets</p>
+                
+                <div class="product-grid">
+                    <!-- Product 1: QuantumCore Processor -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/QuantumCore Processor.png" alt="QuantumCore Processor">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">QuantumCore Processor</h3>
+                            <p class="product-card-description">Advanced quantum computing widget for high-performance tasks</p>
+                            <p class="product-card-price">$299.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 2: NeuralSync Hub -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/NeuralSync Hub.png" alt="NeuralSync Hub">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">NeuralSync Hub</h3>
+                            <p class="product-card-description">AI-powered synchronization widget for seamless device integration</p>
+                            <p class="product-card-price">$199.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 3: PhotonBeam Transmitter -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/PhotonBeam Transmitter.png" alt="PhotonBeam Transmitter">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">PhotonBeam Transmitter</h3>
+                            <p class="product-card-description">High-speed optical data transmission widget</p>
+                            <p class="product-card-price">$249.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 4: DataVault Encryptor -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/DataVault Encryptor.png" alt="DataVault Encryptor">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">DataVault Encryptor</h3>
+                            <p class="product-card-description">Military-grade encryption widget for data security</p>
+                            <p class="product-card-price">$179.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 5: CloudBridge Gateway -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/CloudBridge Gateway.png" alt="CloudBridge Gateway">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">CloudBridge Gateway</h3>
+                            <p class="product-card-description">Seamless cloud connectivity widget for hybrid infrastructure</p>
+                            <p class="product-card-price">$329.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 6: SmartGrid Optimizer -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/SmartGrid Optimizer.png" alt="SmartGrid Optimizer">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">SmartGrid Optimizer</h3>
+                            <p class="product-card-description">Energy management widget with AI-powered optimization</p>
+                            <p class="product-card-price">$399.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 7: BioMetric Scanner -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/BioMetric Scanner.png" alt="BioMetric Scanner">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">BioMetric Scanner</h3>
+                            <p class="product-card-description">Multi-factor biometric authentication widget</p>
+                            <p class="product-card-price">$159.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 8: HoloDisplay Projector -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/HoloDisplay Projector.png" alt="HoloDisplay Projector">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">HoloDisplay Projector</h3>
+                            <p class="product-card-description">3D holographic projection widget for immersive visualization</p>
+                            <p class="product-card-price">$599.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 9: EnergyCell PowerPack -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/EnergyCell PowerPack.png" alt="EnergyCell PowerPack">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">EnergyCell PowerPack</h3>
+                            <p class="product-card-description">High-capacity portable power widget with fast charging</p>
+                            <p class="product-card-price">$129.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 10: CyberShield Firewall -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/CyberShield Firewall.png" alt="CyberShield Firewall">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">CyberShield Firewall</h3>
+                            <p class="product-card-description">Next-generation network security widget with AI threat detection</p>
+                            <p class="product-card-price">$449.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 11: HyperFlux Capacitor -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/HyperFlux Capacitor.png" alt="HyperFlux Capacitor">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">HyperFlux Capacitor</h3>
+                            <p class="product-card-description">Temporal energy storage widget with flux compression technology</p>
+                            <p class="product-card-price">$349.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 12: NanoForge Fabricator -->
+                    <div class="product-card">
+                        <div class="product-card-image">
+                            <img src="/static/images/NanoForge Fabricator.png" alt="NanoForge Fabricator">
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="product-card-title">NanoForge Fabricator</h3>
+                            <p class="product-card-description">Molecular-level 3D printing widget for precision manufacturing</p>
+                            <p class="product-card-price">$899.99</p>
+                            <button class="product-card-button">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-copyright" data-i18n="footer_copyright">&copy; 2024 Kirosan. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#privacy" data-i18n="footer_privacy">Privacy Policy</a>
+                    <a href="#terms" data-i18n="footer_terms">Terms of Service</a>
+                    <a href="#support" data-i18n="footer_support">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Customer Support Chat Widget -->
+    <div id="chatWidget" class="chat-widget" role="region" aria-label="Customer support chat">
+        <!-- Chat Toggle Button -->
+        <button 
+            id="chatToggle" 
+            class="chat-toggle" 
+            aria-label="Open customer support chat"
+            aria-expanded="false"
+            aria-controls="chatWindow"
+        >
+            <span class="material-icons chat-icon" aria-hidden="true">chat</span>
+            <span class="material-icons close-icon" aria-hidden="true">close</span>
+        </button>
+
+        <!-- Chat Window -->
+        <div 
+            id="chatWindow" 
+            class="chat-window" 
+            role="dialog" 
+            aria-labelledby="chatTitle"
+            aria-hidden="true"
+        >
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <span class="material-icons" aria-hidden="true">support_agent</span>
+                    <div class="chat-header-text">
+                        <h3 id="chatTitle" data-i18n="chat_title">Customer Support</h3>
+                        <p id="chatStatus" class="chat-status" data-i18n="chat_status_online" aria-live="polite">Online</p>
+                    </div>
+                </div>
+                <button 
+                    id="chatMinimize" 
+                    class="chat-minimize" 
+                    aria-label="Close chat"
+                    tabindex="0"
+                >
+                    <span class="material-icons" aria-hidden="true">close</span>
+                </button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div 
+                id="chatMessages" 
+                class="chat-messages" 
+                role="log" 
+                aria-live="polite" 
+                aria-label="Chat conversation"
+                tabindex="0"
+            >
+                <!-- Welcome message will be added here -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div 
+                id="typingIndicator" 
+                class="typing-indicator" 
+                style="display: none;"
+                aria-live="polite"
+                aria-label="Typing indicator"
+            >
+                <div class="typing-dots" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span class="typing-text" data-i18n="chat_typing">Agent is typing...</span>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <form id="chatForm" class="chat-input-wrapper" role="form">
+                    <label for="chatInput" class="sr-only" data-i18n="chat_input_label">Type your message</label>
+                    <input 
+                        type="text" 
+                        id="chatInput" 
+                        class="chat-input" 
+                        data-i18n-placeholder="chat_input_placeholder"
+                        maxlength="500"
+                        autocomplete="off"
+                        aria-describedby="chatInputHelp"
+                        required
+                    >
+                    <button 
+                        id="chatSend" 
+                        type="submit"
+                        class="chat-send" 
+                        aria-label="Send message"
+                        disabled
+                    >
+                        <span class="material-icons" aria-hidden="true">send</span>
+                    </button>
+                </form>
+                <div class="chat-input-footer">
+                    <span id="chatInputHelp" class="chat-powered-by" data-i18n="chat_powered_by">Powered by AI</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load i18n first -->
+    <script src="/static/js/i18n.js"></script>
+    
+    <!-- Chat JavaScript with error handling -->
+    <script>
+        console.log('🔧 Loading chat.js...');
+        
+        // Add error handling for script loading
+        window.addEventListener('error', function(e) {
+            console.error('❌ Script error:', e.filename, e.lineno, e.message);
+        });
+        
+        // Ensure DOM is ready before loading chat
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('🔧 DOM ready, loading chat script...');
+                loadChatScript();
+            });
+        } else {
+            console.log('🔧 DOM already ready, loading chat script...');
+            loadChatScript();
+        }
+        
+        function loadChatScript() {
+            const script = document.createElement('script');
+            script.src = '/static/js/chat.js';
+            script.onload = function() {
+                console.log('✅ chat.js loaded successfully');
+            };
+            script.onerror = function() {
+                console.error('❌ Failed to load chat.js');
+            };
+            document.head.appendChild(script);
+        }
+    </script>
+</body>
+</html>

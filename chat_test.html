@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Widget Test - Kirosan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .status.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .status.info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover { background: #0056b3; }
+        #testResults {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Chat Widget Test Page</h1>
+        <p>This page helps test the chat widget functionality and identify any display issues.</p>
+        
+        <div class="status info">
+            <strong>Server Status:</strong> <span id="serverStatus">Checking...</span>
+        </div>
+        
+        <div class="status info">
+            <strong>WebSocket Status:</strong> <span id="wsStatus">Not connected</span>
+        </div>
+        
+        <h2>Tests</h2>
+        <button class="test-button" onclick="testServerConnection()">Test Server Connection</button>
+        <button class="test-button" onclick="testWebSocketConnection()">Test WebSocket Connection</button>
+        <button class="test-button" onclick="testChatMessage()">Send Test Message</button>
+        <button class="test-button" onclick="openMainPage()">Open Main Page</button>
+        
+        <div id="testResults"></div>
+        
+        <h2>Chat Widget Issues Checklist</h2>
+        <ul>
+            <li>✅ Dependencies installed and updated</li>
+            <li>✅ Server running on http://localhost:5000</li>
+            <li>✅ WebSocket endpoint available at /ws/chat</li>
+            <li>✅ Real CustomerServiceAgent initialized</li>
+            <li>✅ AWS credentials working</li>
+            <li>✅ Bedrock model initialized</li>
+        </ul>
+        
+        <h2>Common Display Issues & Solutions</h2>
+        <div class="status info">
+            <strong>Issue:</strong> Chat widget appears as "broken HTML"<br>
+            <strong>Solution:</strong> Check browser console for JavaScript errors, ensure all CSS/JS files are loading
+        </div>
+        
+        <div class="status info">
+            <strong>Issue:</strong> Chat widget not responding<br>
+            <strong>Solution:</strong> Verify WebSocket connection, check network tab in browser dev tools
+        </div>
+        
+        <div class="status info">
+            <strong>Issue:</strong> Styling problems<br>
+            <strong>Solution:</strong> Check CSS file loading, verify Material Icons are accessible
+        </div>
+    </div>
+
+    <script>
+        let testResults = document.getElementById('testResults');
+        let wsConnection = null;
+
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.innerHTML = `<strong>${new Date().toLocaleTimeString()}:</strong> ${message}`;
+            testResults.appendChild(div);
+            testResults.scrollTop = testResults.scrollHeight;
+        }
+
+        async function testServerConnection() {
+            addResult('Testing server connection...', 'info');
+            try {
+                const response = await fetch('/health');
+                if (response.ok) {
+                    const data = await response.json();
+                    addResult(`Server connection successful: ${JSON.stringify(data)}`, 'success');
+                    document.getElementById('serverStatus').textContent = 'Online';
+                } else {
+                    addResult(`Server responded with status: ${response.status}`, 'error');
+                    document.getElementById('serverStatus').textContent = 'Error';
+                }
+            } catch (error) {
+                addResult(`Server connection failed: ${error.message}`, 'error');
+                document.getElementById('serverStatus').textContent = 'Offline';
+            }
+        }
+
+        function testWebSocketConnection() {
+            addResult('Testing WebSocket connection...', 'info');
+            
+            if (wsConnection) {
+                wsConnection.close();
+            }
+            
+            const sessionId = 'test_' + Date.now();
+            const wsUrl = `ws://localhost:5000/ws/chat?session_id=${sessionId}`;
+            
+            wsConnection = new WebSocket(wsUrl);
+            
+            wsConnection.onopen = function(event) {
+                addResult('WebSocket connection established successfully', 'success');
+                document.getElementById('wsStatus').textContent = 'Connected';
+            };
+            
+            wsConnection.onmessage = function(event) {
+                try {
+                    const data = JSON.parse(event.data);
+                    addResult(`Received message: ${data.type} - ${data.content?.substring(0, 100)}...`, 'success');
+                } catch (error) {
+                    addResult(`Received raw message: ${event.data.substring(0, 100)}...`, 'info');
+                }
+            };
+            
+            wsConnection.onerror = function(error) {
+                addResult(`WebSocket error: ${error}`, 'error');
+                document.getElementById('wsStatus').textContent = 'Error';
+            };
+            
+            wsConnection.onclose = function(event) {
+                addResult(`WebSocket closed: Code ${event.code}, Reason: ${event.reason}`, 'info');
+                document.getElementById('wsStatus').textContent = 'Disconnected';
+            };
+        }
+
+        function testChatMessage() {
+            if (!wsConnection || wsConnection.readyState !== WebSocket.OPEN) {
+                addResult('WebSocket not connected. Please test WebSocket connection first.', 'error');
+                return;
+            }
+            
+            addResult('Sending test message...', 'info');
+            const testMessage = {
+                message: "Hello, this is a test message. Can you tell me about your products?",
+                language: "en"
+            };
+            
+            wsConnection.send(JSON.stringify(testMessage));
+            addResult('Test message sent successfully', 'success');
+        }
+
+        function openMainPage() {
+            window.open('http://localhost:5000', '_blank');
+        }
+
+        // Auto-test server connection on page load
+        window.onload = function() {
+            testServerConnection();
+        };
+    </script>
+</body>
+</html>

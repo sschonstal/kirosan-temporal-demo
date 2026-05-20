@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirosan - Shopping Cart</title>
+    <meta name="description" content="Kirosan - Shopping cart and Temporal order fulfillment demo">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="has-cart-page">
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <img src="/static/images/logo.png" alt="Kirosan Logo" class="brand-logo">
+                <h1 class="logo">Kirosan</h1>
+            </div>
+            <nav class="navbar-menu">
+                <ul>
+                    <li><a href="/#home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="/#products" data-i18n="nav_products">Products</a></li>
+                    <li><a href="/#about" data-i18n="nav_about">About</a></li>
+                    <li><a href="/#contact" data-i18n="nav_contact">Contact</a></li>
+                    <li><a href="/cart">Cart</a></li>
+                </ul>
+            </nav>
+            <div class="navbar-search">
+                <span class="material-icons search-icon">search</span>
+                <input type="text" class="search-input" placeholder="Search products...">
+            </div>
+            <div class="navbar-right">
+                <div class="language-selector">
+                    <select id="languageSelect" class="language-dropdown">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                    </select>
+                </div>
+                <a href="/cart" class="nav-icon-btn" aria-label="Shopping cart">
+                    <span class="material-icons">shopping_cart</span>
+                    <span class="cart-badge">3</span>
+                </a>
+                <button class="nav-icon-btn avatar-btn" aria-label="User profile">
+                    <img src="/static/images/AWS_KIRO_Ghost_Main.svg" alt="User avatar" class="user-avatar-img">
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating notification banner: lives above the page, populated by cart.js -->
+    <div class="notification-dock" aria-live="polite">
+        <div id="notificationBanner" class="notification-banner"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <section class="cart-page container">
+            <div class="cart-page__breadcrumbs">
+                <a href="/" class="cart-link">Home</a>
+                <span class="cart-page__breadcrumb-sep">/</span>
+                <span>Cart</span>
+            </div>
+
+            <div class="cart-layout">
+                <!-- Cart items panel (left) -->
+                <div class="cart-items-panel">
+                    <header class="cart-items-header">
+                        <div>
+                            <h2 class="cart-items-title">Shopping Cart</h2>
+                            <p class="cart-items-subtitle">3 items &middot; ready to ship</p>
+                        </div>
+                        <a href="#" class="cart-link cart-link--small">Deselect all</a>
+                    </header>
+
+                    <ul class="cart-items">
+                        <li class="cart-item">
+                            <input type="checkbox" class="cart-item__checkbox" checked aria-label="Select QuantumCore Processor">
+                            <div class="cart-item__image-wrap">
+                                <img class="cart-item__image" src="/static/images/QuantumCore Processor.png" alt="QuantumCore Processor">
+                            </div>
+                            <div class="cart-item__details">
+                                <div class="cart-item__row">
+                                    <h3 class="cart-item__title">QuantumCore Processor</h3>
+                                    <span class="cart-item__price">$299<sup>99</sup></span>
+                                </div>
+                                <p class="cart-item__meta">
+                                    <span class="cart-item__stock">In stock</span>
+                                    <span class="cart-item__dot">&middot;</span>
+                                    <span class="prime-badge">prime</span> Tue, May 19
+                                </p>
+                                <p class="cart-item__variant">Color: Obsidian Black</p>
+                                <div class="cart-item__controls">
+                                    <div class="qty-stepper" role="group" aria-label="Quantity">
+                                        <button type="button" class="qty-stepper__btn" aria-label="Decrease quantity">−</button>
+                                        <span class="qty-stepper__value">1</span>
+                                        <button type="button" class="qty-stepper__btn" aria-label="Increase quantity">+</button>
+                                    </div>
+                                    <a class="cart-link cart-link--action" href="#">Save for later</a>
+                                    <a class="cart-link cart-link--action cart-link--danger" href="#">Remove</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="cart-item">
+                            <input type="checkbox" class="cart-item__checkbox" checked aria-label="Select NeuralSync Hub">
+                            <div class="cart-item__image-wrap">
+                                <img class="cart-item__image" src="/static/images/NeuralSync Hub.png" alt="NeuralSync Hub">
+                            </div>
+                            <div class="cart-item__details">
+                                <div class="cart-item__row">
+                                    <h3 class="cart-item__title">NeuralSync Hub</h3>
+                                    <span class="cart-item__price">$199<sup>99</sup></span>
+                                </div>
+                                <p class="cart-item__meta">
+                                    <span class="cart-item__stock">In stock</span>
+                                    <span class="cart-item__dot">&middot;</span>
+                                    <span class="prime-badge">prime</span> Mon, May 18 (one-day)
+                                </p>
+                                <p class="cart-item__variant">Color: Aurora Blue &middot; Pro 32-node</p>
+                                <div class="cart-item__controls">
+                                    <div class="qty-stepper" role="group" aria-label="Quantity">
+                                        <button type="button" class="qty-stepper__btn" aria-label="Decrease quantity">−</button>
+                                        <span class="qty-stepper__value">1</span>
+                                        <button type="button" class="qty-stepper__btn" aria-label="Increase quantity">+</button>
+                                    </div>
+                                    <a class="cart-link cart-link--action" href="#">Save for later</a>
+                                    <a class="cart-link cart-link--action cart-link--danger" href="#">Remove</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="cart-item">
+                            <input type="checkbox" class="cart-item__checkbox" checked aria-label="Select PhotonBeam Transmitter">
+                            <div class="cart-item__image-wrap">
+                                <img class="cart-item__image" src="/static/images/PhotonBeam Transmitter.png" alt="PhotonBeam Transmitter">
+                            </div>
+                            <div class="cart-item__details">
+                                <div class="cart-item__row">
+                                    <h3 class="cart-item__title">PhotonBeam Transmitter</h3>
+                                    <span class="cart-item__price">$249<sup>99</sup></span>
+                                </div>
+                                <p class="cart-item__meta">
+                                    <span class="cart-item__stock">In stock</span>
+                                    <span class="cart-item__dot">&middot;</span>
+                                    <span class="prime-badge">prime</span> Wed, May 20
+                                    <span class="cart-item__dot">&middot;</span>
+                                    <span class="cart-item__eco">
+                                        <span class="material-icons cart-item__eco-icon" aria-hidden="true">eco</span>
+                                        Recycled
+                                    </span>
+                                </p>
+                                <p class="cart-item__variant">Range: 50km &middot; Single-mode fiber</p>
+                                <div class="cart-item__controls">
+                                    <div class="qty-stepper" role="group" aria-label="Quantity">
+                                        <button type="button" class="qty-stepper__btn" aria-label="Decrease quantity">−</button>
+                                        <span class="qty-stepper__value">1</span>
+                                        <button type="button" class="qty-stepper__btn" aria-label="Increase quantity">+</button>
+                                    </div>
+                                    <a class="cart-link cart-link--action" href="#">Save for later</a>
+                                    <a class="cart-link cart-link--action cart-link--danger" href="#">Remove</a>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="cart-items-subtotal">
+                        Subtotal (3 items): <strong>$749.97</strong>
+                    </div>
+
+                    <!-- Related products: horizontal strip below items -->
+                    <section class="related-products">
+                        <h3 class="related-products__title">Related products with fast delivery</h3>
+                        <div class="related-products__grid">
+                            <a href="#" class="related-product">
+                                <img class="related-product__image" src="/static/images/CloudBridge Gateway.png" alt="">
+                                <p class="related-product__title">CloudBridge Gateway</p>
+                                <p class="related-product__rating"><span class="stars">★★★★★</span><span class="related-product__reviews">1,977</span></p>
+                                <p class="related-product__price">$329<sup>99</sup></p>
+                                <p class="related-product__delivery"><span class="prime-badge">prime</span> Tue, May 19</p>
+                            </a>
+                            <a href="#" class="related-product">
+                                <img class="related-product__image" src="/static/images/SmartGrid Optimizer.png" alt="">
+                                <p class="related-product__title">SmartGrid Optimizer</p>
+                                <p class="related-product__rating"><span class="stars">★★★★★</span><span class="related-product__reviews">2,518</span></p>
+                                <p class="related-product__price">$399<sup>99</sup></p>
+                                <p class="related-product__delivery"><span class="prime-badge">prime</span> Mon, May 18</p>
+                            </a>
+                            <a href="#" class="related-product">
+                                <img class="related-product__image" src="/static/images/CyberShield Firewall.png" alt="">
+                                <p class="related-product__title">CyberShield Firewall</p>
+                                <p class="related-product__rating"><span class="stars">★★★★☆</span><span class="related-product__reviews">62</span></p>
+                                <p class="related-product__price">$449<sup>99</sup></p>
+                                <p class="related-product__delivery"><span class="prime-badge">prime</span> Tue, May 19</p>
+                            </a>
+                            <a href="#" class="related-product">
+                                <img class="related-product__image" src="/static/images/EnergyCell PowerPack.png" alt="">
+                                <p class="related-product__title">EnergyCell PowerPack</p>
+                                <p class="related-product__rating"><span class="stars">★★★★★</span><span class="related-product__reviews">13,172</span></p>
+                                <p class="related-product__price">$129<sup>99</sup></p>
+                                <p class="related-product__delivery"><span class="prime-badge">prime</span> Overnight</p>
+                            </a>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sidebar (right) -->
+                <aside class="cart-sidebar">
+                    <div class="cart-summary">
+                        <div class="cart-summary__row">
+                            <span>Items (3)</span>
+                            <span>$749.97</span>
+                        </div>
+                        <div class="cart-summary__row">
+                            <span>Shipping</span>
+                            <span class="cart-summary__free">FREE</span>
+                        </div>
+                        <div class="cart-summary__row">
+                            <span>Estimated tax</span>
+                            <span>$60.00</span>
+                        </div>
+                        <div class="cart-summary__divider"></div>
+                        <div class="cart-summary__row cart-summary__row--total">
+                            <span>Order total</span>
+                            <span>$809.97</span>
+                        </div>
+                        <button id="checkoutButton" class="btn btn-primary btn-checkout" type="button">
+                            <span class="material-icons" aria-hidden="true">lock</span>
+                            Proceed to checkout
+                        </button>
+                        <p class="cart-summary__secure">
+                            <span class="material-icons" aria-hidden="true">verified_user</span>
+                            Secure checkout &middot; SSL encrypted
+                        </p>
+                    </div>
+
+                    <!-- Demo: scenario selector drives the Temporal workflow -->
+                    <fieldset class="scenario-selector">
+                        <legend>Demo Scenario</legend>
+                        <p class="scenario-selector__hint">Choose how the workflow should play out.</p>
+                        <label>
+                            <input type="radio" name="scenario" value="happy" checked>
+                            <span class="scenario-selector__label-text">
+                                <strong>Happy Path</strong>
+                                <small>Inventory reserved, payment captured, shipment created.</small>
+                            </span>
+                        </label>
+                        <label>
+                            <input type="radio" name="scenario" value="shipping_failure">
+                            <span class="scenario-selector__label-text">
+                                <strong>Shipping Failure</strong>
+                                <small>Carrier API fails, retries 3x, then compensates.</small>
+                            </span>
+                        </label>
+                        <label>
+                            <input type="radio" name="scenario" value="card_declined">
+                            <span class="scenario-selector__label-text">
+                                <strong>Payment Declined</strong>
+                                <small>Inventory released, order rolled back.</small>
+                            </span>
+                        </label>
+                    </fieldset>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart page script (loaded last so DOM is ready) -->
+    <script src="/static/js/cart.js"></script>
+</body>
+</html>

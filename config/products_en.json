@@ -1,0 +1,110 @@
+{
+  "quantum_core": {
+    "id": "quantum_core",
+    "name": "QuantumCore Processor",
+    "description": "Advanced quantum computing widget for high-performance tasks",
+    "price": "$299.99",
+    "specs": "8-qubit processing, 2.4 GHz base frequency",
+    "availability": "In Stock",
+    "category": "processors"
+  },
+  "neural_sync": {
+    "id": "neural_sync",
+    "name": "NeuralSync Hub",
+    "description": "AI-powered synchronization widget for seamless device integration",
+    "price": "$199.99",
+    "specs": "16 device connections, ML-based optimization",
+    "availability": "In Stock",
+    "category": "connectivity"
+  },
+  "photon_beam": {
+    "id": "photon_beam",
+    "name": "PhotonBeam Transmitter",
+    "description": "High-speed optical data transmission widget",
+    "price": "$249.99",
+    "specs": "10 Gbps transfer rate, 100m range",
+    "availability": "In Stock",
+    "category": "networking"
+  },
+  "data_vault": {
+    "id": "data_vault",
+    "name": "DataVault Encryptor",
+    "description": "Military-grade encryption widget for data security",
+    "price": "$179.99",
+    "specs": "AES-256 encryption, hardware-accelerated",
+    "availability": "In Stock",
+    "category": "security"
+  },
+  "cloud_bridge": {
+    "id": "cloud_bridge",
+    "name": "CloudBridge Gateway",
+    "description": "Seamless cloud connectivity widget for hybrid infrastructure",
+    "price": "$329.99",
+    "specs": "Multi-cloud support, 99.99% uptime SLA",
+    "availability": "In Stock",
+    "category": "networking"
+  },
+  "smart_grid": {
+    "id": "smart_grid",
+    "name": "SmartGrid Optimizer",
+    "description": "Energy management widget with AI-powered optimization",
+    "price": "$399.99",
+    "specs": "Real-time monitoring, 30% energy savings",
+    "availability": "In Stock",
+    "category": "energy"
+  },
+  "bio_metric": {
+    "id": "bio_metric",
+    "name": "BioMetric Scanner",
+    "description": "Multi-factor biometric authentication widget",
+    "price": "$159.99",
+    "specs": "Fingerprint, facial, iris recognition",
+    "availability": "In Stock",
+    "category": "security"
+  },
+  "holo_display": {
+    "id": "holo_display",
+    "name": "HoloDisplay Projector",
+    "description": "3D holographic projection widget for immersive visualization",
+    "price": "$599.99",
+    "specs": "4K resolution, 180° viewing angle",
+    "availability": "Limited Stock",
+    "category": "display"
+  },
+  "energy_cell": {
+    "id": "energy_cell",
+    "name": "EnergyCell PowerPack",
+    "description": "High-capacity portable power widget with fast charging",
+    "price": "$129.99",
+    "specs": "50,000 mAh, USB-C PD 100W",
+    "availability": "In Stock",
+    "category": "energy"
+  },
+  "cyber_shield": {
+    "id": "cyber_shield",
+    "name": "CyberShield Firewall",
+    "description": "Next-generation network security widget with AI threat detection",
+    "price": "$449.99",
+    "specs": "10 Gbps throughput, ML-based threat analysis",
+    "availability": "In Stock",
+    "category": "security"
+  },
+  "hyper_flux": {
+    "id": "hyper_flux",
+    "name": "HyperFlux Capacitor",
+    "description": "Temporal energy storage widget with flux compression technology",
+    "price": "$349.99",
+    "specs": "1.21 gigawatt output capacity, temporal stabilization",
+    "availability": "In Stock",
+    "category": "energy"
+  },
+  "nano_forge": {
+    "id": "nano_forge",
+    "name": "NanoForge Fabricator",
+    "description": "Molecular-level 3D printing widget for precision manufacturing",
+    "price": "$899.99",
+    "specs": "1nm resolution, multi-material support",
+    "availability": "Pre-order",
+    "category": "manufacturing"
+  }
+}
